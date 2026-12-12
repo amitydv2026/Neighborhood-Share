@@ -8,6 +8,7 @@
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![GitHub](https://img.shields.io/badge/GitHub-amitydv2026-181717?logo=github)](https://github.com/amitydv2026/Neighborhood-Share)
 [![API](https://img.shields.io/badge/API-Live%20on%20Render-46E3B7?logo=render)](https://neighborhood-share.onrender.com)
+[![Frontend](https://img.shields.io/badge/App-Live%20on%20Vercel-000000?logo=vercel)](https://neighborhood-share-beta.vercel.app)
 
 ---
 
@@ -15,8 +16,8 @@
 
 | Service | URL |
 |---|---|
+| **Frontend App** | https://neighborhood-share-beta.vercel.app |
 | **Backend API** | https://neighborhood-share.onrender.com |
-| **Frontend App** | *(deploy on Vercel — see [Deployment](#deployment) section)* |
 
 > **Note:** The backend is on Render's free tier — it spins down after 15 min of inactivity. First request may take 30–60 seconds to wake up.
 
@@ -585,8 +586,8 @@ Backend live at: `https://neighborhood-share.onrender.com`
 |---|---|
 | `VITE_API_URL` | `https://neighborhood-share.onrender.com/api` |
 
-5. Deploy → copy your Vercel URL (e.g. `https://neighborhood-share.vercel.app`)
-6. Go back to **Render → Environment** and set `CLIENT_ORIGIN` to your Vercel URL
+5. Deploy → copy your Vercel URL (e.g. `https://neighborhood-share-beta.vercel.app`)
+6. Go back to **Render → Environment** and set `CLIENT_ORIGIN` to `https://neighborhood-share-beta.vercel.app`
 
 ---
 
