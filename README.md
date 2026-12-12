@@ -7,12 +7,25 @@
 [![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)](https://mongodb.com)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![GitHub](https://img.shields.io/badge/GitHub-amitydv2026-181717?logo=github)](https://github.com/amitydv2026/Neighborhood-Share)
+[![API](https://img.shields.io/badge/API-Live%20on%20Render-46E3B7?logo=render)](https://neighborhood-share.onrender.com)
+
+---
+
+## 🌐 Live Demo
+
+| Service | URL |
+|---|---|
+| **Backend API** | https://neighborhood-share.onrender.com |
+| **Frontend App** | *(deploy on Vercel — see [Deployment](#deployment) section)* |
+
+> **Note:** The backend is on Render's free tier — it spins down after 15 min of inactivity. First request may take 30–60 seconds to wake up.
 
 ---
 
 ## Table of Contents
 
 - [Problem Statement](#problem-statement)
+- [Live Demo](#-live-demo)
 - [Features](#features)
 - [Tech Stack](#tech-stack)
 - [API Reference](#api-reference)
@@ -25,6 +38,7 @@
 - [AI Development Experience — Code0](#ai-development-experience--code0)
 - [Known Limitations](#known-limitations)
 - [Future Improvements](#future-improvements)
+- [Deployment](#deployment)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -526,6 +540,53 @@ const protect = async (req, res, next) => {
 - [ ] Email verification and password reset
 - [ ] Pagination on item list and request history
 - [ ] Mobile app (React Native)
+
+---
+
+## Deployment
+
+The app is split into two deployments — backend on **Render**, frontend on **Vercel**.
+
+### Backend — Render
+
+1. Go to [render.com](https://render.com) → **New Web Service**
+2. Connect `amitydv2026/Neighborhood-Share`
+3. Settings:
+   - **Root Directory:** `server`
+   - **Build Command:** `npm install`
+   - **Start Command:** `npm start`
+   - **Plan:** Free
+4. Add these **Environment Variables** in Render dashboard:
+
+| Key | Value |
+|---|---|
+| `MONGO_URI` | Your MongoDB Atlas connection string |
+| `JWT_SECRET` | Your secret key (min 32 chars) |
+| `NODE_ENV` | `production` |
+| `PORT` | `10000` |
+| `CLIENT_ORIGIN` | Your Vercel frontend URL (add after step below) |
+
+Backend live at: `https://neighborhood-share.onrender.com`
+
+---
+
+### Frontend — Vercel
+
+1. Go to [vercel.com](https://vercel.com) → **New Project**
+2. Import `amitydv2026/Neighborhood-Share`
+3. Settings:
+   - **Root Directory:** `client`
+   - **Framework Preset:** Vite
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+4. Add this **Environment Variable**:
+
+| Key | Value |
+|---|---|
+| `VITE_API_URL` | `https://neighborhood-share.onrender.com/api` |
+
+5. Deploy → copy your Vercel URL (e.g. `https://neighborhood-share.vercel.app`)
+6. Go back to **Render → Environment** and set `CLIENT_ORIGIN` to your Vercel URL
 
 ---
 
