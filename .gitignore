@@ -1,0 +1,21 @@
+# Assignment task file — not for public repo
+task.txt
+
+# Environment files
+.env
+*.env
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
